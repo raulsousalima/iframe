@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case Web Desktop - Interativo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <script type="module" src="../main.js"></script>
+  <style>
+    body { background-color: transparent !important; padding: 20px; transition: all 0.3s ease; }
+    .thumbnail-web { width: 800px; height: 450px; }
+    .thumbnail-mobile { width: 280px; height: 580px; }
+    .screen-content { transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+  </style>
+</head>
+<body class="antialiased">
+  
+  <!-- Toggle Web/Mobile Selector (Only for Desktop Projects) -->
+  <div class="flex justify-center mb-10">
+    <div class="bg-gray-100 p-1 rounded-xl flex gap-1 shadow-inner border border-gray-200">
+      <button onclick="setViewMode('web')" id="btn-web" class="flex items-center gap-2 px-6 py-2 rounded-lg text-sm font-bold transition-all bg-white shadow-sm text-blue-600">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 21h6l-.75-4M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+        Web Desktop
+      </button>
+      <button onclick="setViewMode('mobile')" id="btn-mobile" class="flex items-center gap-2 px-6 py-2 rounded-lg text-sm font-bold transition-all text-gray-500 hover:text-gray-700">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+        Mobile View
+      </button>
+    </div>
+  </div>
+
+  <div id="thumb-container" class="flex flex-wrap justify-center gap-12 w-full max-w-7xl mx-auto pb-20">
+    
+    <!-- Desktop Thumb 1 -->
+    <div class="flex flex-col gap-4 transition-all duration-500" id="thumb-1">
+      <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-widest text-center" id="label-1">Landing Page - Hero</h3>
+      <div id="screen-1" class="thumbnail-web screen-content bg-white rounded-3xl overflow-hidden flex flex-col relative shadow-2xl border-[1px] border-gray-200 group">
+        
+        <!-- Web Layout Content -->
+        <div id="layout-web-1" class="flex flex-col h-full">
+           <nav class="p-6 flex justify-between items-center border-b border-gray-50">
+             <div class="w-24 h-6 bg-blue-600 rounded-md"></div>
+             <div class="flex gap-4">
+                <div class="w-16 h-2 bg-gray-100 rounded"></div>
+                <div class="w-16 h-2 bg-gray-100 rounded"></div>
+             </div>
+           </nav>
+           <div class="p-12 flex flex-col items-center justify-center flex-1 text-center bg-gradient-to-b from-white to-gray-50">
+              <h4 class="text-4xl font-bold text-gray-900 mb-6 max-w-lg">Sua plataforma digital completa</h4>
+              <p class="text-gray-500 text-lg mb-8 max-w-md">Soluções inteligentes para o seu negócio crescer de forma escalável e segura.</p>
+              <button onclick="handleInteraction(this, 'Link Web clicado!')" class="bg-blue-600 text-white px-8 py-3 rounded-full font-bold shadow-lg hover:bg-blue-700 transition-colors">Começar agora</button>
+           </div>
+        </div>
+
+        <!-- Mobile Layout Content (Hidden by default) -->
+        <div id="layout-mobile-1" class="hidden flex flex-col h-full bg-[#007cc6]">
+           <div class="p-8 flex flex-col h-full text-white">
+              <div class="w-10 h-10 bg-white rounded-lg mb-10"></div>
+              <h4 class="text-3xl font-bold leading-tight mb-4">Plataforma Digital</h4>
+              <p class="text-blue-100 text-sm mb-10">Soluções na palma da sua mão.</p>
+              <div class="mt-auto bg-white rounded-2xl p-6 text-gray-900 text-center">
+                 <p class="font-bold text-sm mb-4">Acesse sua conta</p>
+                 <button onclick="handleInteraction(this, 'Login Mobile iniciado!')" class="w-full bg-[#001441] text-white py-3 rounded-xl font-bold">Login</button>
+              </div>
+           </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <div id="local-toast" class="fixed top-8 left-1/2 -translate-x-1/2 z-50 bg-[#001441] text-white px-8 py-4 rounded-full shadow-2xl text-sm font-bold flex items-center gap-3 transform -translate-y-20 opacity-0 transition-all duration-500 pointer-events-none">
+    <div class="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></div>
+    <span id="local-toast-msg">Mensagem</span>
+  </div>
+
+  <script>
+    let toastTimeout;
+    
+    function setViewMode(mode) {
+      const screen1 = document.getElementById('screen-1');
+      const layoutWeb1 = document.getElementById('layout-web-1');
+      const layoutMobile1 = document.getElementById('layout-mobile-1');
+      const btnWeb = document.getElementById('btn-web');
+      const btnMobile = document.getElementById('btn-mobile');
+      
+      if (mode === 'web') {
+        screen1.classList.remove('thumbnail-mobile');
+        screen1.classList.add('thumbnail-web');
+        layoutWeb1.classList.remove('hidden');
+        layoutMobile1.classList.add('hidden');
+        
+        btnWeb.classList.add('bg-white', 'shadow-sm', 'text-blue-600');
+        btnWeb.classList.remove('text-gray-500');
+        btnMobile.classList.remove('bg-white', 'shadow-sm', 'text-blue-600');
+        btnMobile.classList.add('text-gray-500');
+      } else {
+        screen1.classList.remove('thumbnail-web');
+        screen1.classList.add('thumbnail-mobile');
+        layoutWeb1.classList.add('hidden');
+        layoutMobile1.classList.remove('hidden');
+        
+        btnMobile.classList.add('bg-white', 'shadow-sm', 'text-blue-600');
+        btnMobile.classList.remove('text-gray-500');
+        btnWeb.classList.remove('bg-white', 'shadow-sm', 'text-blue-600');
+        btnWeb.classList.add('text-gray-500');
+      }
+    }
+
+    function handleInteraction(element, message) {
+      const toast = document.getElementById('local-toast');
+      const msgEl = document.getElementById('local-toast-msg');
+      msgEl.innerText = message;
+      clearTimeout(toastTimeout);
+      toast.classList.remove('-translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('-translate-y-20', 'opacity-0');
+      }, 3000);
+    }
+  </script>
+</body>
+</html>

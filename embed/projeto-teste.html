@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daycoval - Conta Corrente</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Mulish:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-neutral: #F3F5F7;
+            --brand-primary: #0088CC;
+            --brand-surface: #004466; /* Approximation for the dark header based on brand colors */
+            --white: #FFFFFF;
+            --text-primary: #1A1C1E;
+            --text-secondary: #42474E;
+            --text-informative: #006699;
+            --radius-large: 48px;
+            --radius-medium: 24px;
+            --radius-small: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #e0e0e0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .phone-container {
+            width: 393px;
+            height: 852px;
+            background-color: var(--bg-neutral);
+            border-radius: 54px; /* iPhone 14/15 like radius */
+            border: 12px solid #000;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .scroll-content {
+            height: 100%;
+            overflow-y: auto;
+            scrollbar-width: none;
+        }
+
+        .scroll-content::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Status Bar & Header */
+        header {
+            background-color: var(--brand-surface);
+            padding-top: 50px;
+            padding-bottom: 32px;
+            border-bottom-left-radius: var(--radius-large);
+            border-bottom-right-radius: var(--radius-large);
+            color: var(--white);
+        }
+
+        .status-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 44px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 24px;
+            z-index: 10;
+        }
+
+        .status-bar .time {
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .status-bar .icons {
+            display: flex;
+            gap: 6px;
+        }
+
+        .dynamic-island {
+            position: absolute;
+            top: 11px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 125px;
+            height: 37px;
+            background-color: #000;
+            border-radius: 20px;
+            z-index: 11;
+        }
+
+        .nav-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            margin-bottom: 24px;
+        }
+
+        .nav-bar h1 {
+            font-family: 'Mulish', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .back-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        /* Balance Card */
+        .balance-section {
+            padding: 0 20px;
+        }
+
+        .balance-label {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .balance-value {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .balance-summary {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .summary-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 16px;
+            border-radius: var(--radius-medium);
+            font-size: 12px;
+        }
+
+        .summary-card .label {
+            opacity: 0.7;
+            margin-bottom: 4px;
+        }
+
+        .summary-card .value {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* Quick Actions Grid */
+        .actions-section {
+            padding: 24px 20px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px 12px;
+        }
+
+        .action-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .action-icon {
+            width: 56px;
+            height: 56px;
+            background-color: var(--white);
+            border-radius: var(--radius-small);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            color: var(--brand-primary);
+        }
+
+        .action-label {
+            font-size: 11px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Transactions */
+        .transactions-section {
+            padding: 0 20px 40px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-header h2 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .see-all {
+            color: var(--brand-primary);
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            text-decoration: none;
+        }
+
+        .transaction-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .transaction-item {
+            background-color: var(--white);
+            padding: 16px;
+            border-radius: var(--radius-medium);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+        }
+
+        .trans-icon {
+            width: 48px;
+            height: 48px;
+            background-color: var(--bg-neutral);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--brand-primary);
+        }
+
+        .trans-info {
+            flex: 1;
+        }
+
+        .trans-title {
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text-primary);
+            margin-bottom: 2px;
+        }
+
+        .trans-meta {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .trans-value {
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--text-primary);
+        }
+
+        .trans-value.negative {
+            color: #D32F2F;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="phone-container">
+        <!-- iOS Overlays -->
+        <div class="dynamic-island"></div>
+        <div class="status-bar">
+            <div class="time">9:41</div>
+            <div class="icons">
+                <svg width="18" height="12" viewBox="0 0 18 12" fill="white">
+                    <path d="M16 1C16 0.447715 15.5523 0 15 0H2C1.44772 0 1 0.447715 1 1V10C1 10.5523 1.44772 11 2 11H15C15.5523 11 16 10.5523 16 10V1ZM0 2C0 1.44772 0.447715 1 1 1H15C15.5523 1 16 1.44772 16 2V10C16 10.5523 15.5523 11 15 11H1C0.447715 11 0 10.5523 0 10V2ZM17 4V8C17.5523 8 18 7.5523 18 7V5C18 4.44772 17.5523 4 17 4Z" opacity="0.4"/>
+                    <rect x="2" y="2" width="7" height="7" rx="1" fill="white"/>
+                </svg>
+                <svg width="16" height="12" viewBox="0 0 16 12" fill="white">
+                    <path d="M8 12L0 4C2.5 1.5 5.5 0 8 0C10.5 0 13.5 1.5 16 4L8 12Z"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="scroll-content">
+            <header>
+                <div class="nav-bar">
+                    <div class="back-btn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                    </div>
+                    <h1>Conta Corrente</h1>
+                    <div style="width: 40px;"></div>
+                </div>
+
+                <div class="balance-section">
+                    <div class="balance-label">
+                        Saldo disponível
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                    </div>
+                    <div class="balance-value">R$ 15.420,50</div>
+                    
+                    <div class="balance-summary">
+                        <div class="summary-card">
+                            <div class="label">Lançamentos futuros</div>
+                            <div class="value">R$ 1.250,00</div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="label">Controle de gastos</div>
+                            <div class="value">R$ 3.800,00</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="actions-section">
+                <!-- Action Buttons -->
+                <div class="action-item">
+                    <div class="action-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                    </div>
+                    <div class="action-label">Extrato</div>
+                </div>
+                <div class="action-item">
+                    <div class="action-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m16 3 4 4-4 4"></path><path d="M20 7H4"></path><path d="m8 21-4-4 4-4"></path><path d="M4 17h16"></path></svg>
+                    </div>
+                    <div class="action-label">Transferir</div>
+                </div>
+                <div class="action-item">
+                    <div class="action-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    </div>
+                    <div class="action-label">Pagamento</div>
+                </div>
+                <div class="action-item">
+                    <div class="action-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                    </div>
+                    <div class="action-label">Comprovantes</div>
+                </div>
+                <div class="action-item">
+                    <div class="action-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                    </div>
+                    <div class="action-label">Rendimentos</div>
+                </div>
+                <div class="action-item">
+                    <div class="action-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>
+                    </div>
+                    <div class="action-label">Crédito</div>
+                </div>
+                <div class="action-item">
+                    <div class="action-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    </div>
+                    <div class="action-label">Autorizador</div>
+                </div>
+                <div class="action-item">
+                    <div class="action-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    </div>
+                    <div class="action-label">Depósito</div>
+                </div>
+            </div>
+
+            <div class="transactions-section">
+                <div class="section-header">
+                    <h2>Últimos lançamentos</h2>
+                    <a href="#" class="see-all">Ver tudo <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a>
+                </div>
+
+                <div class="transaction-list">
+                    <div class="transaction-item">
+                        <div class="trans-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 7 7H2v5l5 5 5-5 5 5 5-5v-5h-5z"/></svg>
+                        </div>
+                        <div class="trans-info">
+                            <div class="trans-title">Transferência Pix</div>
+                            <div class="trans-meta">Hoje às 14:30</div>
+                        </div>
+                        <div class="trans-value negative">- R$ 450,00</div>
+                    </div>
+                    <div class="transaction-item">
+                        <div class="trans-icon" style="color: #4CAF50;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+                        </div>
+                        <div class="trans-info">
+                            <div class="trans-title">Depósito em conta</div>
+                            <div class="trans-meta">Ontem às 10:15</div>
+                        </div>
+                        <div class="trans-value">+ R$ 2.000,00</div>
+                    </div>
+                    <div class="transaction-item">
+                        <div class="trans-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                        </div>
+                        <div class="trans-info">
+                            <div class="trans-title">Sabesp - Água</div>
+                            <div class="trans-meta">12 Abr às 08:30</div>
+                        </div>
+                        <div class="trans-value negative">- R$ 120,45</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

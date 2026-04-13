@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case Placeholder - Interativo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Reusing same main css since it's built by Vite -->
+  <style>
+    /* Prevent iframe body scrolling if we want a clean look, but in this case let it scroll naturally */
+    body { background-color: transparent !important; padding: 20px; }
+  </style>
+  <script type="module" crossorigin src="/assets/main-CFC_-GTF.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-if21wcOO.css">
+</head>
+<body class="antialiased">
+  
+  <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 w-full max-w-7xl mx-auto">
+    
+    <!-- Screen 1: Login -->
+    <div class="flex flex-col gap-3">
+      <h3 class="text-sm font-medium text-gray-500 uppercase tracking-wide">01. Tela de Login</h3>
+      <div class="bg-gray-100 border border-gray-200 rounded-2xl h-[500px] overflow-hidden flex flex-col relative shadow-sm hover:shadow-md transition-shadow">
+        <div class="px-6 py-8 flex flex-col justify-center h-full bg-white">
+          <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path></svg>
+          </div>
+          <h4 class="text-xl font-semibold mb-2">Bem-vindo</h4>
+          <p class="text-gray-500 text-sm mb-8">Faça login para continuar</p>
+          
+          <div class="space-y-4">
+            <input type="text" placeholder="E-mail" class="w-full bg-gray-50 border border-gray-200 rounded-lg px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-blue-500" value="user@exemplo.com" readonly>
+            <input type="password" placeholder="Senha" class="w-full bg-gray-50 border border-gray-200 rounded-lg px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-blue-500" value="••••••••" readonly>
+            <button onclick="handleInteraction(this, 'Usuário logado com sucesso!')" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 rounded-lg text-sm transition-colors mt-2">
+              Entrar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen 2: Dashboard -->
+    <div class="flex flex-col gap-3">
+      <h3 class="text-sm font-medium text-gray-500 uppercase tracking-wide">02. Dashboard</h3>
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl h-[500px] overflow-hidden flex flex-col relative shadow-sm hover:shadow-md transition-shadow">
+        <!-- Header Mock -->
+        <div class="bg-white border-b border-gray-200 px-4 py-3 flex items-center justify-between">
+          <div class="w-24 h-4 bg-gray-200 rounded"></div>
+          <div class="w-8 h-8 rounded-full bg-gray-200"></div>
+        </div>
+        <div class="p-6 flex-1 flex flex-col gap-4">
+          <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
+            <p class="text-xs text-gray-500 font-medium mb-1">Saldo Atual</p>
+            <p class="text-2xl font-bold">R$ 4.520,00</p>
+          </div>
+          <button onclick="handleInteraction(this, 'Ação: Adicionar Saldo iniciada')" class="bg-white border border-gray-200 hover:border-blue-500 hover:text-blue-600 transition-colors rounded-xl p-4 flex items-center justify-between group shadow-sm">
+            <span class="font-medium text-sm">Adicionar saldo</span>
+            <svg class="w-5 h-5 text-gray-400 group-hover:text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen 3: Settings -->
+    <div class="flex flex-col gap-3">
+      <h3 class="text-sm font-medium text-gray-500 uppercase tracking-wide">03. Configurações</h3>
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl h-[500px] overflow-hidden flex flex-col relative shadow-sm hover:shadow-md transition-shadow">
+        <div class="bg-white border-b border-gray-200 px-4 py-4">
+          <h4 class="font-semibold text-center">Configurações</h4>
+        </div>
+        <div class="p-4 flex-1 space-y-2">
+          <button onclick="handleInteraction(this, 'Acessando Editar Perfil...')" class="w-full bg-white border border-gray-100 rounded-lg p-4 flex items-center gap-3 hover:bg-gray-50 transition-colors shadow-sm text-left">
+            <div class="bg-blue-50 text-blue-600 p-2 rounded-lg">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+            </div>
+            <span class="text-sm font-medium flex-1">Editar Perfil</span>
+            <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+          </button>
+          <button onclick="handleInteraction(this, 'Notificações ativadas/desativadas')" class="w-full bg-white border border-gray-100 rounded-lg p-4 flex items-center gap-3 hover:bg-gray-50 transition-colors shadow-sm text-left">
+            <div class="bg-purple-50 text-purple-600 p-2 rounded-lg">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
+            </div>
+            <span class="text-sm font-medium flex-1">Notificações</span>
+            <div class="w-8 h-5 bg-blue-600 rounded-full relative">
+              <div class="w-3 h-3 bg-white rounded-full absolute right-1 top-1"></div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen 4: Feedback/Success -->
+    <div class="flex flex-col gap-3">
+      <h3 class="text-sm font-medium text-gray-500 uppercase tracking-wide">04. Sucesso</h3>
+      <div class="bg-white border border-gray-200 rounded-2xl h-[500px] overflow-hidden flex flex-col justify-center items-center text-center p-8 shadow-sm relative">
+        <div class="w-20 h-20 bg-green-50 text-green-500 rounded-full flex items-center justify-center mb-6">
+          <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+        </div>
+        <h4 class="text-2xl font-bold mb-2">Tudo certo!</h4>
+        <p class="text-gray-500 text-sm mb-8 relative z-10">Sua operação foi concluída com sucesso. Um email foi enviado com os detalhes.</p>
+        <button onclick="handleInteraction(this, 'Retornando ao início...')" class="w-full bg-gray-900 hover:bg-black text-white font-medium py-3 rounded-lg text-sm transition-colors mt-auto">
+          Voltar ao Início
+        </button>
+
+        <!-- Decorative elements -->
+        <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(#22c55e 1px, transparent 1px); background-size: 20px 20px;"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Interactive Toast Local Component -->
+  <div id="local-toast" class="fixed top-8 left-1/2 -translate-x-1/2 z-50 bg-gray-900 text-white px-6 py-3 rounded-full shadow-2xl text-sm font-medium flex items-center gap-2 transform -translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <svg class="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+    <span id="local-toast-msg">Mensagem</span>
+  </div>
+
+  <script>
+    let toastTimeout;
+    
+    function handleInteraction(element, message) {
+      // Simulate button click scale effect
+      element.style.transform = 'scale(0.97)';
+      setTimeout(() => element.style.transform = 'scale(1)', 150);
+
+      const toast = document.getElementById('local-toast');
+      const msgEl = document.getElementById('local-toast-msg');
+      
+      msgEl.innerText = message;
+      
+      // Reset animation if needed
+      clearTimeout(toastTimeout);
+      toast.classList.remove('-translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('-translate-y-20', 'opacity-0');
+      }, 2500);
+    }
+  </script>
+</body>
+</html>

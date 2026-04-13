@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iFrame Repository - Showcase</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="/assets/main-CFC_-GTF.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-if21wcOO.css">
+</head>
+<body class="bg-gray-50 text-gray-900 antialiased min-h-screen">
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col items-end"></div>
+
+  <header class="bg-white border-b border-gray-200 py-6 px-8 mb-10 shadow-sm">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+      <div>
+        <h1 class="text-2xl font-bold tracking-tight text-gray-900">iFrame Repository</h1>
+        <p class="text-gray-500 text-sm mt-1">Componentes interativos para incorporação nos estudos de caso</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-8 pb-20 space-y-16">
+    
+    <!-- Section: Case Placeholder -->
+    <section class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 flex flex-col gap-6">
+      <div class="flex items-start justify-between">
+        <div>
+          <h2 class="text-xl font-semibold">Case: Placeholder Design</h2>
+          <p class="text-gray-500 text-sm mt-1">Exemplo de demonstração de fluxo com 4 telas interativas.</p>
+        </div>
+        <button 
+          onclick="copyIframe(this, 'https://raulsousalima.github.io/iframe/embed/case-placeholder.html')"
+          class="flex items-center gap-2 bg-gray-900 hover:bg-gray-800 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+          Copiar Código iFrame
+        </button>
+      </div>
+
+      <div class="bg-gray-50 rounded-xl overflow-hidden border border-gray-200">
+        <!-- Preview do Iframe -->
+        <iframe 
+          src="/embed/case-placeholder.html" 
+          class="w-full h-[600px] border-none"
+          title="Case Placeholder Preview"
+        ></iframe>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    function copyIframe(buttonElement, targetUrl) {
+      // Create iframe code
+      const iframeCode = `<iframe src="${targetUrl}" width="100%" height="600" style="border:none;" title="Interactive Case Preview"></iframe>`;
+      
+      // Copy to clipboard
+      navigator.clipboard.writeText(iframeCode).then(() => {
+        // Visual feedback on button
+        const originalText = buttonElement.innerHTML;
+        buttonElement.innerHTML = `<svg class="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Copiado!`;
+        buttonElement.classList.replace('bg-gray-900', 'bg-green-700');
+        buttonElement.classList.replace('hover:bg-gray-800', 'hover:bg-green-600');
+        
+        // Show global toast
+        if (window.showToast) {
+          window.showToast('Código do iframe copiado para a área de transferência!');
+        }
+
+        // Revert button after 3 seconds
+        setTimeout(() => {
+          buttonElement.innerHTML = originalText;
+          buttonElement.classList.replace('bg-green-700', 'bg-gray-900');
+          buttonElement.classList.replace('hover:bg-green-600', 'hover:bg-gray-800');
+        }, 3000);
+      }).catch(err => {
+        console.error('Falha ao copiar:', err);
+        alert('Erro ao copiar código. Verifique as permissões.');
+      });
+    }
+  </script>
+</body>
+</html>
